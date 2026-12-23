@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: MediaPlayer 2026.2\n"
+"POT-Creation-Date: 2026-10-18 12:00+0330\n"
+"PO-Revision-Date: 2026-10-18 12:00+0330\n"
+"Last-Translator: Hamid Rezaei\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Media is OFF"
+msgstr "Medya KAPALI"
+
+msgid "Media ON - Select file in Explorer"
+msgstr "Medya AÇIK - Dosya Gezgini'nde dosya seçin"
+
+msgid "Media ON"
+msgstr "Medya AÇIK"
+
+msgid "Media OFF"
+msgstr "Medya KAPALI"
+
+msgid "No file selected"
+msgstr "Seçili dosya yok"
+
+msgid "Resume"
+msgstr "Devam ettirildi"
+
+msgid "Pause"
+msgstr "Duraklatıldı"
+
+msgid "Stopped"
+msgstr "Durduruldu"
+
+msgid "Nothing playing"
+msgstr "Hiçbir şey yürütülmüyor"
+
+msgid "Volume"
+msgstr "Ses düzeyi"
+
+msgid "Speed"
+msgstr "Hız"
+
+msgid "Speed 1.0x (Normal)"
+msgstr "Hız 1.0x (Normal)"
+
+msgid "No media files found"
+msgstr "Medya dosyası bulunamadı"
+
+msgid "Playlist ended"
+msgstr "Oynatma listesi sona erdi"
+
+msgid "Last track"
+msgstr "Son parça"
+
+msgid "First track"
+msgstr "İlk parça"
+
+msgid "Play a single track"
+msgstr "Tek parça yürüt"
+
+msgid "Play all"
+msgstr "Tümünü yürüt"
+
+msgid "Play randomly"
+msgstr "Rastgele yürüt"
+
+msgid "Play repeatedly"
+msgstr "Tekrarlı yürüt"
+
+msgid "Select folder to load media files"
+msgstr "Medya dosyalarını yüklemek için klasör seçin"
+
+msgid "No media files found in selected folder"
+msgstr "Seçilen klasörde medya dosyası bulunamadı"
+
+msgid "Jump to Time"
+msgstr "Zamana Git"
+
+msgid "Invalid time format"
+msgstr "Geçersiz zaman biçimi"
+
+msgid "Audio Output Device"
+msgstr "Ses Çıkış Cihazı"
+
+msgid "Select Output Line:"
+msgstr "Çıkış Hattını Seçin:"
+
+msgid "Play on both selected device and System Default"
+msgstr "Hem seçilen cihazdan hem de Sistem Varsayılanından yürüt"
+
+msgid "Audio device updated"
+msgstr "Ses cihazı güncellendi"
+
+msgid "[Default Device]"
+msgstr "[Varsayılan Cihaz]"
+
+msgid "(Selected)"
+msgstr "(Seçili)"

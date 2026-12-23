@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: MediaPlayer 2026.2\n"
+"POT-Creation-Date: 2026-10-18 12:00+0330\n"
+"PO-Revision-Date: 2026-10-18 12:00+0330\n"
+"Last-Translator: Hamid Rezaei\n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Media is OFF"
+msgstr "مدیا خاموش است"
+
+msgid "Media ON - Select file in Explorer"
+msgstr "مدیا روشن - فایلی را در فایل اکسپلورر انتخاب کنید"
+
+msgid "Media ON"
+msgstr "مدیا روشن"
+
+msgid "Media OFF"
+msgstr "مدیا خاموش"
+
+msgid "No file selected"
+msgstr "فایلی انتخاب نشده است"
+
+msgid "Resume"
+msgstr "ادامه پخش"
+
+msgid "Pause"
+msgstr "مکث"
+
+msgid "Stopped"
+msgstr "متوقف شد"
+
+msgid "Nothing playing"
+msgstr "چیزی در حال پخش نیست"
+
+msgid "Volume"
+msgstr "صدا"
+
+msgid "Speed"
+msgstr "سرعت"
+
+msgid "Speed 1.0x (Normal)"
+msgstr "سرعت ۱.۰ برابر (عادی)"
+
+msgid "No media files found"
+msgstr "هیچ فایل مدیایی پیدا نشد"
+
+msgid "Playlist ended"
+msgstr "لیست پخش به پایان رسید"
+
+msgid "Last track"
+msgstr "آخرین ترک"
+
+msgid "First track"
+msgstr "اولین ترک"
+
+msgid "Play a single track"
+msgstr "پخش یک ترک"
+
+msgid "Play all"
+msgstr "پخش همه"
+
+msgid "Play randomly"
+msgstr "پخش تصادفی"
+
+msgid "Play repeatedly"
+msgstr "تکرار همین ترک"
+
+msgid "Select folder to load media files"
+msgstr "پوشه مورد نظر را برای بارگذاری فایلهای مدیا انتخاب کنید"
+
+msgid "No media files found in selected folder"
+msgstr "هیچ فایل مدیایی در پوشه انتخاب‌شده پیدا نشد"
+
+msgid "Jump to Time"
+msgstr "پرش به زمان"
+
+msgid "Invalid time format"
+msgstr "فرمت زمان نامعتبر است"
+
+msgid "Audio Output Device"
+msgstr "دستگاه خروجی صدا"
+
+msgid "Select Output Line:"
+msgstr "انتخاب خط خروجی صدا:"
+
+msgid "Play on both selected device and System Default"
+msgstr "پخش همزمان از دستگاه انتخاب‌شده و پیش‌فرض سیستم"
+
+msgid "Audio device updated"
+msgstr "دستگاه خروجی صدا به‌روز شد"
+
+msgid "[Default Device]"
+msgstr "[دستگاه پیش‌فرض]"
+
+msgid "(Selected)"
+msgstr "(انتخاب‌شده)"
