@@ -395,9 +395,21 @@ class MediaPlayer:
 
     def resume(self):
         if self.is_playing and self.is_paused and self.player:
+            if getattr(self, 'output_device', None):
+                try:
+                    self.player.audio_output_device_set(b'mmdevice', self.output_device)
+                except Exception:
+                    pass
             self.player.play()
             if self.dual_output and hasattr(self, 'player2') and self.player2:
                 self.player2.play()
+            # Nudge position slightly to wake up mmdevice audio buffer on custom output lines
+            try:
+                cur_t = self.player.get_time()
+                if cur_t >= 0:
+                    self.player.set_time(cur_t)
+            except Exception:
+                pass
             self.is_paused = False
             return True
         return False
@@ -845,8 +857,11 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         
         # Check if focus currently has a selected file in Explorer
         current_focus_file = get_selected_file_path()
-        if current_focus_file and current_focus_file != self._current_file:
+        last_exp = getattr(self, '_last_explorer_focus', None)
+        if current_focus_file and current_focus_file != self._current_file and current_focus_file != last_exp:
+            self._last_explorer_focus = current_focus_file
             self._current_file = current_focus_file
+            self._custom_playlist = None
             self._last_known_file = current_focus_file
             self._saved_position = 0
             self._was_playing = False
@@ -1224,11 +1239,16 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
                             ui.message(_tr("No media files found in selected folder"))
                         else:
                             def _nat_key(s):
-                                return [int(text) if text.isdigit() else text.lower() for text in re.split(r'(\d+)', os.path.basename(s))]
+                                rel = os.path.relpath(s, folder_path)
+                                return [int(text) if text.isdigit() else text.lower() for text in re.split(r'(\d+)', rel)]
                             found_files.sort(key=_nat_key)
                             
                             self._custom_playlist = found_files
-                            target = found_files[0]
+                            self._last_explorer_focus = get_selected_file_path()
+                            if self._player.play_mode == "random":
+                                target = random.choice(found_files)
+                            else:
+                                target = found_files[0]
                             self._current_file = target
                             self._last_known_file = target
                             self._saved_position = 0
