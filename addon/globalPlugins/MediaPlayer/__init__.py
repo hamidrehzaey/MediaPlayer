@@ -484,7 +484,7 @@ class MediaPlayer:
         return 0
 
     def set_volume(self, volume):
-        self.volume = max(0, min(100, volume))
+        self.volume = max(0, min(200, volume))
         if self.player:
             self.player.audio_set_volume(self.volume)
         if hasattr(self, 'player2') and self.player2:
@@ -826,7 +826,11 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
                 80: self._doTogglePlayMode,
                 113: self._doSelectFolder,
                 114: self._doSelectFile,
-                74: self._doJumpToTime
+                74: self._doJumpToTime,
+                179: self._doPlayPause,
+                178: self._doStop,
+                176: self._doNextTrack,
+                177: self._doPrevTrack
             }
         
         if vkCode in self._media_keys_map:
@@ -844,7 +848,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
             return True
         
         if not hasattr(self, "_media_keys_list"):
-            self._media_keys_list = [32, 83, 37, 39, 69, 82, 84, 38, 40, 86, 76, 88, 67, 90, 33, 34, 80, 113, 114, 74]
+            self._media_keys_list = [32, 83, 37, 39, 69, 82, 84, 38, 40, 86, 76, 88, 67, 90, 33, 34, 80, 113, 114, 74, 179, 178, 176, 177]
             
         if vkCode in self._media_keys_list:
             return False
