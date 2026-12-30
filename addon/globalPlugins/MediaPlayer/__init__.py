@@ -531,6 +531,15 @@ class MediaPlayer:
 # توابع کمکی
 # ============================================
 
+SUPPORTED_EXTENSIONS = (
+    '.mp3', '.wav', '.flac', '.ogg', '.oga', '.opus', '.m4a', '.m4b', '.aac',
+    '.wma', '.amr', '.aiff', '.aif', '.ac3', '.dts', '.spx', '.mid', '.midi',
+    '.mpc', '.ape', '.wv', '.alac', '.ra',
+    '.mp4', '.m4v', '.mkv', '.avi', '.mov', '.flv', '.wmv', '.webm', '.3gp',
+    '.3g2', '.ts', '.mts', '.m2ts', '.mpg', '.mpeg', '.vob', '.ogv', '.divx',
+    '.asf', '.rm', '.rmvb'
+)
+
 def format_time(seconds):
     if seconds < 0:
         seconds = 0
@@ -621,8 +630,7 @@ def get_selected_file_path():
         if not fg or not fg.appModule or fg.appModule.appName != "explorer":
             return None
         
-        ext_list = ('.mp3', '.wav', '.flac', '.ogg', '.m4a', '.aac', '.wma', '.opus',
-                    '.mp4', '.mkv', '.avi', '.mov', '.flv', '.wmv', '.webm', '.3gp')
+        ext_list = SUPPORTED_EXTENSIONS
         
         shell = COMCreate("shell.application")
         windows = list(shell.Windows())
@@ -1045,8 +1053,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         if not os.path.isdir(folder):
             return None, -1
         
-        ext_list = ('.mp3', '.wav', '.flac', '.ogg', '.m4a', '.aac', '.wma', '.opus',
-                    '.mp4', '.mkv', '.avi', '.mov', '.flv', '.wmv', '.webm', '.3gp')
+        ext_list = SUPPORTED_EXTENSIONS
         try:
             files = [
                 os.path.join(folder, f) for f in os.listdir(folder)
@@ -1231,8 +1238,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
                 if dlg.ShowModal() == wx.ID_OK:
                     folder_path = dlg.GetPath()
                     if folder_path and os.path.isdir(folder_path):
-                        ext_list = ('.mp3', '.wav', '.flac', '.ogg', '.m4a', '.aac', '.wma', '.opus',
-                                    '.mp4', '.mkv', '.avi', '.mov', '.flv', '.wmv', '.webm', '.3gp')
+                        ext_list = SUPPORTED_EXTENSIONS
                         found_files = []
                         for root, dirs, files in os.walk(folder_path):
                             for f in files:
@@ -1284,13 +1290,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
             state = {"last_file": None, "previewed": False}
             try:
                 gui.mainFrame.prePopup()
-                wildcard = (
-                    "Media files (*.mp3;*.wav;*.flac;*.ogg;*.m4a;*.aac;*.wma;*.opus;"
-                    "*.mp4;*.mkv;*.avi;*.mov;*.flv;*.wmv;*.webm;*.3gp)|"
-                    "*.mp3;*.wav;*.flac;*.ogg;*.m4a;*.aac;*.wma;*.opus;"
-                    "*.mp4;*.mkv;*.avi;*.mov;*.flv;*.wmv;*.webm;*.3gp|"
-                    "All files (*.*)|*.*"
-                )
+                exts_pattern = ";".join(f"*{ext}" for ext in SUPPORTED_EXTENSIONS)
+                wildcard = f"Media files ({exts_pattern})|{exts_pattern}|All files (*.*)|*.*"
                 dlg = wx.FileDialog(
                     gui.mainFrame,
                     message=_tr("Select media file to play"),
