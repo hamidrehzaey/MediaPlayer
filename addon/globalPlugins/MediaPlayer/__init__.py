@@ -188,6 +188,7 @@ class MediaPlayer:
         self.speed = 1.0
         self.play_mode = "single"
         self.auto_player = False
+        self.last_file = None
         self.on_end_reached = None
         
         self.settings_file = os.path.join(os.path.dirname(__file__), "settings.json")
@@ -231,6 +232,10 @@ class MediaPlayer:
                         self.play_mode = data['play_mode']
                     if 'auto_player' in data:
                         self.auto_player = bool(data['auto_player'])
+                    if 'last_file' in data and data['last_file'] and os.path.exists(data['last_file']):
+                        self.last_file = data['last_file']
+                    if 'last_position' in data:
+                        self.saved_position = float(data['last_position'])
             except:
                 pass
 
@@ -240,7 +245,9 @@ class MediaPlayer:
                 'output_device': self.output_device.decode('utf-8') if self.output_device else None,
                 'dual_output': self.dual_output,
                 'play_mode': self.play_mode,
-                'auto_player': self.auto_player
+                'auto_player': self.auto_player,
+                'last_file': self.last_file,
+                'last_position': self.saved_position
             }
             with open(self.settings_file, "w", encoding="utf-8") as f:
                 json.dump(data, f)
@@ -730,11 +737,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         super(GlobalPlugin, self).__init__()
         self.isEnabled = False
         self._player = MediaPlayer()
-        self._current_file = None
-        self._last_known_file = None
+        self._current_file = self._player.last_file
+        self._last_known_file = self._player.last_file
         self._pending_new_file = None
-        self._saved_position = 0
+        self._saved_position = self._player.saved_position
         self._was_playing = False
+        self._last_media_btn_time = 0
         self._player.on_end_reached = self._handle_end_reached
         
         self.bindGestures(self.__gestures)
@@ -753,6 +761,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
             pass
 
     def terminate(self):
+        if self._player:
+            if self._player.is_playing:
+                self._saved_position = self._player.save_position()
+            self._player.last_file = self._current_file or self._last_known_file
+            self._player.saved_position = self._saved_position
+            self._player._save_settings()
         if MediaPlayerSettingsPanel is not None:
             try:
                 if MediaPlayerSettingsPanel in NVDASettingsDialog.categoryClasses:
@@ -841,6 +855,15 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
                 177: self._doPrevTrack
             }
         
+        if vkCode == 179:
+            now = time.time()
+            if now - getattr(self, '_last_media_btn_time', 0) <= 0.6:
+                self._last_media_btn_time = 0
+                self._doPlayPause()
+            else:
+                self._last_media_btn_time = now
+            return False
+
         if vkCode in self._media_keys_map:
             self._media_keys_map[vkCode]()
             return False
@@ -912,11 +935,11 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
             if duration > 0 and pos >= duration - 0.5:
                 is_ended = True
         
-        # اگه فایل به انتها رسیده یا در حال پخش نیست → از اول پخش کن
+        # اگه فایل به انتها رسیده یا در حال پخش نیست → از موقعیت ذخیره‌شده یا اول پخش کن
         if is_ended or not self._player.is_playing:
-            self._saved_position = 0
+            start_pos = 0 if is_ended else self._saved_position
             self._was_playing = False
-            self._player.play(self._current_file, 0)
+            self._player.play(self._current_file, start_pos)
             ui.message(f"{_tr('Playing')} {os.path.basename(self._current_file)}")
             return
         
